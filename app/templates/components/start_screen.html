@@ -1,12 +1,13 @@
 <div id="game-container">
-<div class="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
-    <div class="text-center max-w-sm">
-        <h1 class="text-4xl font-bold text-gray-900 mb-2">Soc Ops</h1>
-        <p class="text-lg text-gray-600 mb-8">Social Bingo</p>
+<div class="cyber-screen flex flex-col items-center justify-center min-h-full p-6">
+    <div class="cyber-panel text-center max-w-sm">
+        <p class="neon-kicker mb-2">Mixer Protocol</p>
+        <h1 class="neon-title mb-2">Soc Ops</h1>
+        <p class="neon-subtitle mb-8">Social Bingo</p>
 
-        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-            <h2 class="font-semibold text-gray-800 mb-3">How to play</h2>
-            <ul class="text-left text-gray-600 text-sm space-y-2">
+        <div class="neon-card p-6 mb-8 text-left">
+            <h2 class="font-semibold mb-3 neon-card-title">How to play</h2>
+            <ul class="text-sm space-y-2 neon-card-list">
                 <li>• Find people who match the questions</li>
                 <li>• Tap a square when you find a match</li>
                 <li>• Get 5 in a row to win!</li>
@@ -17,7 +18,7 @@
             hx-post="/start"
             hx-target="#game-container"
             hx-swap="outerHTML"
-            class="w-full bg-accent text-white font-semibold py-4 px-8 rounded-lg text-lg active:bg-accent-light transition-colors">
+            class="w-full neon-button font-semibold py-4 px-8 rounded-lg text-lg">
             Start Game
         </button>
     </div>

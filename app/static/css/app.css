@@ -1,3 +1,17 @@
+:root {
+    --bg-void: #050710;
+    --bg-panel: rgba(11, 16, 36, 0.75);
+    --bg-panel-strong: rgba(8, 14, 30, 0.9);
+    --ink-primary: #d8f6ff;
+    --ink-muted: #8ca4c9;
+    --line-soft: rgba(96, 162, 255, 0.35);
+    --neon-cyan: #00f5ff;
+    --neon-lime: #71ff00;
+    --neon-hot: #ff3d9a;
+    --neon-amber: #ffcc00;
+    --shadow-neon: 0 0 24px rgba(0, 245, 255, 0.35);
+}
+
 html,
 body,
 #app {
@@ -6,8 +20,44 @@ body,
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--ink-primary);
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
     -webkit-tap-highlight-color: transparent;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(0, 245, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 82% 12%, rgba(255, 61, 154, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(113, 255, 0, 0.12), transparent 42%),
+        linear-gradient(165deg, #04060d 0%, #070b1c 45%, #060510 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.02) 0,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 2px,
+            transparent 5px
+        );
+    mix-blend-mode: soft-light;
+    opacity: 0.55;
+}
+
+body::after {
+    background:
+        linear-gradient(90deg, transparent 0%, rgba(0, 245, 255, 0.09) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: sweep 9s linear infinite;
 }
 
 /* Tailwind-like utility classes */
@@ -117,9 +167,6 @@ body {
 .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
 .duration-150 { transition-duration: 150ms; }
 
-button:active .active\:bg-gray-100 { background-color: #f3f4f6; }
-button:active .active\:bg-accent-light { background-color: #3b82f6; }
-
 button {
     cursor: pointer;
     border: none;
@@ -147,6 +194,224 @@ button:disabled {
     min-height: 60px;
 }
 
+.cyber-app-shell {
+    min-height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.cyber-screen {
+    position: relative;
+}
+
+.cyber-panel {
+    width: min(100%, 23rem);
+    background: var(--bg-panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 245, 255, 0.15),
+        0 24px 54px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(0, 245, 255, 0.2);
+    backdrop-filter: blur(8px);
+    animation: rise 500ms ease-out;
+}
+
+.neon-kicker {
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--neon-lime);
+    text-shadow: 0 0 10px rgba(113, 255, 0, 0.65);
+}
+
+.neon-title {
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    font-size: clamp(2.1rem, 6vw, 2.8rem);
+    line-height: 1;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #ecfbff;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.4),
+        0 0 18px rgba(0, 245, 255, 0.9);
+}
+
+.neon-subtitle {
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.neon-card {
+    background: var(--bg-panel-strong);
+    border: 1px solid rgba(255, 61, 154, 0.45);
+    border-radius: 0.8rem;
+    box-shadow: inset 0 0 24px rgba(255, 61, 154, 0.12);
+}
+
+.neon-card-title {
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffd8ec;
+}
+
+.neon-card-list {
+    color: #bdd9ff;
+}
+
+.neon-button {
+    color: #041018;
+    background: linear-gradient(90deg, var(--neon-cyan) 0%, #22ffd2 50%, var(--neon-lime) 100%);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    box-shadow:
+        0 0 18px rgba(0, 245, 255, 0.6),
+        0 0 32px rgba(113, 255, 0, 0.35);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.neon-button:hover,
+.neon-button:focus-visible {
+    transform: translateY(-1px);
+    filter: saturate(1.05);
+    box-shadow:
+        0 0 24px rgba(0, 245, 255, 0.7),
+        0 0 38px rgba(113, 255, 0, 0.5);
+}
+
+.neon-button:active {
+    transform: translateY(1px) scale(0.995);
+}
+
+.neon-header {
+    border-bottom: 1px solid var(--line-soft);
+    background:
+        linear-gradient(90deg, rgba(0, 245, 255, 0.06), transparent 65%),
+        rgba(6, 10, 24, 0.8);
+    backdrop-filter: blur(6px);
+}
+
+.neon-ghost {
+    color: #8fbeff;
+    border: 1px solid rgba(96, 162, 255, 0.45);
+    background: rgba(9, 17, 39, 0.6);
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.neon-ghost:hover,
+.neon-ghost:focus-visible {
+    color: #dff7ff;
+    background: rgba(13, 25, 54, 0.8);
+    box-shadow: var(--shadow-neon);
+}
+
+.neon-brand {
+    margin: 0;
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ecfbff;
+    text-shadow: 0 0 14px rgba(0, 245, 255, 0.45);
+}
+
+.neon-hint {
+    color: #8fb4de;
+}
+
+.neon-alert {
+    color: #140a1b;
+    background: linear-gradient(90deg, var(--neon-amber), #ff9e44 55%, var(--neon-hot));
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 24px rgba(255, 136, 0, 0.45);
+}
+
+.neon-grid-wrap {
+    padding: 0.45rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line-soft);
+    background:
+        linear-gradient(145deg, rgba(8, 16, 38, 0.78), rgba(6, 10, 22, 0.9));
+    box-shadow:
+        inset 0 0 22px rgba(0, 245, 255, 0.09),
+        0 12px 36px rgba(0, 0, 0, 0.42);
+}
+
+.neon-square {
+    border: 1px solid rgba(101, 153, 237, 0.5);
+    border-radius: 0.42rem;
+    color: #c6e1ff;
+    line-height: 1.1;
+    background: linear-gradient(180deg, rgba(16, 28, 62, 0.78), rgba(7, 14, 33, 0.88));
+    box-shadow: inset 0 0 14px rgba(0, 245, 255, 0.08);
+    transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.neon-square-idle:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 245, 255, 0.62);
+    box-shadow:
+        inset 0 0 14px rgba(0, 245, 255, 0.14),
+        0 0 12px rgba(0, 245, 255, 0.2);
+}
+
+.neon-square-marked {
+    color: #052b13;
+    border-color: rgba(113, 255, 0, 0.85);
+    background: linear-gradient(160deg, #abff63 0%, #66f6af 100%);
+    box-shadow: 0 0 18px rgba(113, 255, 0, 0.45);
+}
+
+.neon-square-winning {
+    color: #280917;
+    border-color: rgba(255, 61, 154, 0.9);
+    background: linear-gradient(140deg, #ffd347 0%, #ff8c41 40%, #ff4c9d 100%);
+    box-shadow:
+        0 0 24px rgba(255, 61, 154, 0.52),
+        0 0 12px rgba(255, 204, 0, 0.45);
+}
+
+.neon-square-free {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-color: rgba(0, 245, 255, 0.75);
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(113, 255, 0, 0.24));
+}
+
+.neon-check {
+    color: #012915;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.neon-modal-backdrop {
+    background: rgba(3, 6, 12, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+.neon-modal {
+    background: linear-gradient(170deg, rgba(10, 18, 42, 0.95), rgba(6, 10, 24, 0.95));
+    border: 1px solid rgba(255, 61, 154, 0.55);
+    box-shadow:
+        0 0 28px rgba(255, 61, 154, 0.35),
+        inset 0 0 28px rgba(0, 245, 255, 0.12);
+}
+
+.neon-modal-title {
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    color: #ffe5f4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 18px rgba(255, 61, 154, 0.7);
+}
+
+.neon-modal-text {
+    color: #b1cbeb;
+}
+
 @keyframes bounce {
     0%, 100% {
         transform: translateY(-25%);
@@ -158,6 +423,44 @@ button:disabled {
     }
 }
 
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
 .animate-\[bounce_0\.5s_ease-out\] {
     animation: bounce 0.5s ease-out;
+}
+
+@media (max-width: 768px) {
+    .cyber-panel {
+        padding: 1.25rem;
+    }
+
+    .neon-title {
+        font-size: clamp(1.9rem, 9.5vw, 2.5rem);
+    }
+
+    .neon-grid-wrap {
+        max-width: 100%;
+    }
+
+    .neon-square {
+        font-size: 0.68rem;
+    }
 }
